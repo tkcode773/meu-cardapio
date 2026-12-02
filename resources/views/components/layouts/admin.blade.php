@@ -6,7 +6,7 @@
     <title>{{ $title ?? 'Painel - Meu Cardápio' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-blue-50 text-slate-800 antialiased">
+<body class="min-h-screen bg-stone-50 text-stone-800 antialiased">
     {{ $slot }}
 </body>
 </html>
