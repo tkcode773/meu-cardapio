@@ -151,8 +151,8 @@
             <h2 class="text-2xl font-bold text-stone-900">Equipe</h2>
             <p class="mt-2 text-stone-600">Quem desenvolveu o Meu Cardápio.</p>
 
-            <div class="mt-6 grid gap-4 sm:grid-cols-3">
-                @foreach (['Manoel Carlos', 'Gustavo Fernandes', 'Eduardo Miguel'] as $integrante)
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach (['Manoel Carlos', 'Gustavo Fernandes', 'Eduardo Miguel', 'Victor Gabriel'] as $integrante)
                     <div class="flex items-center gap-4 rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-600 font-bold text-white">
                             {{ collect(explode(' ', $integrante))->map(fn ($parte) => mb_substr($parte, 0, 1))->join('') }}
