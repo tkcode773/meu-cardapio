@@ -1,0 +1,26 @@
+{
+  "northStar": "Preço muda num segundo, como trocar um cartaz.",
+  "shadows": {
+    "cartaz": "0 10px 24px -8px rgb(22 18 13 / 0.35)",
+    "etiqueta": "0 6px 14px -6px rgb(22 18 13 / 0.4)",
+    "celular": "0 30px 60px -20px rgb(22 18 13 / 0.55)"
+  },
+  "motion": {
+    "easeSaida": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "cartazColado": { "duration": "520ms", "from": "scale(1.18) rotate(-3deg) + fundo amarelo", "to": "scale(1) rotate(0)" },
+    "reducedMotion": "todas as animações e transições caem para 0.01ms"
+  },
+  "focus": { "outline": "3px solid #16120d", "offset": "3px" },
+  "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px" },
+  "components": {
+    "button-primary": "<button class=\"rounded-xl bg-pincel px-7 py-4 text-lg font-extrabold text-white shadow-cartaz hover:bg-pincel-escuro\">Criar meu cardápio grátis</button>",
+    "etiqueta-preco": "<span class=\"font-display text-lg text-pincel tabular-nums\">R$ 32,90</span>",
+    "nav-item-ativo": "<a class=\"flex items-center gap-3 rounded-xl bg-tinta px-3 py-2.5 text-cartaz\">Início</a>"
+  },
+  "rules": [
+    "Sem fundo creme: branco ou amarelo.",
+    "Vermelho só para preço, ação e erro.",
+    "Knewave só em display, logo e preço.",
+    "Sem sobretítulo acima de título, sem grade de cards com ícone em quadradinho, sem números gigantes de métrica."
+  ]
+}

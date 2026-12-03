@@ -5,7 +5,108 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Mundo "cartaz de oferta": amarelo de cartaz, pincel vermelho, tinta preta. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-knewave), 'Arial Black', sans-serif;
+
+    --color-cartaz: #ffe14d;
+    --color-cartaz-claro: #fff3b0;
+    --color-cartaz-escuro: #f2c500;
+    --color-pincel: #d7261e;
+    --color-pincel-escuro: #b01d16;
+    --color-tinta: #16120d;
+    --color-tinta-suave: #4a4237;
+    --color-papel: #ffffff;
+    --color-linha: #e6dfcf;
+
+    --shadow-cartaz: 0 10px 24px -8px rgb(22 18 13 / 0.35);
+    --shadow-etiqueta: 0 6px 14px -6px rgb(22 18 13 / 0.4);
+
+    --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scrollbar-color: var(--color-tinta) var(--color-cartaz-claro);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        caret-color: var(--color-pincel);
+    }
+
+    ::selection {
+        background: var(--color-pincel);
+        color: #fff;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-tinta);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    a {
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Momento de movimento da página: o preço "colado" de novo no cartaz. */
+@keyframes cartaz-colado {
+    0% {
+        transform: scale(1.18) rotate(-3deg);
+        background-color: var(--color-cartaz);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        background-color: transparent;
+    }
+}
+
+.preco-colado {
+    animation: cartaz-colado 520ms var(--ease-saida);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    /* Etiqueta de preço: cartão com borda de tinta e o furo do barbante.
+       --furo é a cor do que está atrás (o furo "vaza" o fundo). */
+    .etiqueta {
+        position: relative;
+        border: 2px solid var(--color-tinta);
+        border-radius: 10px;
+        box-shadow: var(--shadow-etiqueta);
+    }
+    
+    .etiqueta::before {
+        content: '';
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        margin-top: -6px;
+        border-radius: 999px;
+        border: 2px solid var(--color-tinta);
+        background: var(--furo, var(--color-cartaz));
+    }
 }
