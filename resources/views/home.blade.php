@@ -8,6 +8,7 @@
                 <a href="#recursos" class="hover:text-orange-600">Recursos</a>
                 <a href="#como-funciona" class="hover:text-orange-600">Como funciona</a>
                 <a href="#para-quem" class="hover:text-orange-600">Para quem é</a>
+                <a href="#equipe" class="hover:text-orange-600">Equipe</a>
             </nav>
         </div>
     </header>
@@ -140,6 +141,26 @@
                              class="h-48 w-full object-cover transition duration-300 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/10 to-transparent"></div>
                         <p class="absolute bottom-4 left-4 text-lg font-semibold text-white">{{ $negocio['nome'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+        {{-- Equipe --}}
+        <section id="equipe" class="mx-auto max-w-7xl scroll-mt-24 px-6 pb-16">
+            <h2 class="text-2xl font-bold text-stone-900">Equipe</h2>
+            <p class="mt-2 text-stone-600">Quem desenvolveu o Meu Cardápio.</p>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+                @foreach (['Manoel Carlos', 'Gustavo Fernandes', 'Eduardo Miguel'] as $integrante)
+                    <div class="flex items-center gap-4 rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-600 font-bold text-white">
+                            {{ collect(explode(' ', $integrante))->map(fn ($parte) => mb_substr($parte, 0, 1))->join('') }}
+                        </span>
+                        <div>
+                            <p class="font-semibold text-stone-900">{{ $integrante }}</p>
+                            <p class="text-sm text-stone-500">Desenvolvedor</p>
+                        </div>
                     </div>
                 @endforeach
             </div>
