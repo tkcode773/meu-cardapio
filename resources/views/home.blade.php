@@ -170,7 +170,7 @@
     <footer class="bg-stone-900">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-stone-400 md:flex-row">
             <x-logo :light="true" />
-            <p>&copy; {{ date('Y') }} Meu Cardápio. Todos os direitos reservados.</p>
+            <p class="text-center">&copy; {{ date('Y') }} Meu Cardápio. Todos os direitos reservados.</p>
             <p>Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener" class="underline hover:text-white">Unsplash</a></p>
         </div>
     </footer>
